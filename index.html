@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALF MILLION — ½M</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #050505;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 48%, #2e1d10 0%, #060606 74%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .blast-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: 0.94;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .shock-ring {
+      position: absolute;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 152, 82, 0.42), transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+      animation: shockPulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 245, 230, 0.45), transparent 65%);
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      animation: introFlash 0.45s ease-out forwards;
+    }
+
+    .cup-layer {
+      position: relative;
+      z-index: 3;
+      width: 68%;
+      height: auto;
+      transform-origin: 50% 62%;
+      filter: brightness(0.88) contrast(1.07) drop-shadow(0 24px 36px rgba(0, 0, 0, 0.88));
+      animation: redbullCupHit 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards, cupHover 3.2s ease-in-out 1.35s infinite;
+    }
+
+    @keyframes introFlash {
+      0%   { opacity: 0.85; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.15); }
+    }
+
+    @keyframes shockPulse {
+      0%   { transform: scale(0.35); opacity: 0.95; }
+      65%  { transform: scale(1.35); opacity: 0.45; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    @keyframes redbullCupHit {
+      0%   { opacity: 0; transform: scale(0.55) translateY(38px) rotate(-6deg); }
+      35%  { opacity: 1; transform: scale(1.12) translateY(-10px) rotate(3deg); }
+      58%  { transform: scale(0.96) translateY(5px) rotate(-2deg); }
+      78%  { transform: scale(1.03) translateY(-2px) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    @keyframes cupHover {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-7px) rotate(1.2deg); }
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .title { font-size: 18px; font-weight: 800; }
+    .sub { font-size: 12px; color: #b5b5b5; margin-top: 2px; }
+
+    .replay-btn {
+      background: #171717;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab {
+      background: #141414;
+      color: #ddd;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: #050505;
+      border-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="hero-stage" id="stage">
+      <div class="flash-overlay" id="flash"></div>
+      <div class="shock-ring" id="ring"></div>
+      <video id="blastVideo" class="blast-video" src="./InShot_20261227_180027712.mp4" autoplay muted playsinline></video>
+      <img id="cupImg" class="cup-layer" src="./964e5636e8b6469ba1abfd1a9d070db8.png" alt="كوب هالف مليون ½M" />
+    </div>
+
+    <div class="meta">
+      <div>
+        <div id="flavorTitle" class="title">01 · سبانش لاتيه</div>
+        <div id="flavorSub" class="sub">HALF MILLION — ½M · إضاءة كراميل</div>
+      </div>
+      <button class="replay-btn" id="replayBtn" type="button">إعادة الانفجار</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-idx="0">01 لاتيه</button>
+      <button class="tab" data-idx="1">02 كولد برو</button>
+      <button class="tab" data-idx="2">03 بوكس ½M</button>
+    </div>
+  </main>
+
+  <script>
+    const CUP_SRC = "./964e5636e8b6469ba1abfd1a9d070db8.png";
+    const VID_SRC = "./InShot_20261227_180027712.mp4";
+
+    const items = [
+      {
+        title: "01 · سبانش لاتيه",
+        sub: "HALF MILLION — ½M · إضاءة كراميل",
+        img: CUP_SRC,
+        vid: VID_SRC,
+        vidFilter: "none",
+        cupFilter: "brightness(0.88) contrast(1.07) drop-shadow(0 24px 36px rgba(0, 0, 0, 0.88))",
+        glowColor: "rgba(214, 152, 82, 0.42)"
+      },
+      {
+        title: "02 · كولد برو",
+        sub: "HALF MILLION — ½M · إضاءة باردة",
+        img: CUP_SRC,
+        vid: VID_SRC,
+        vidFilter: "hue-rotate(175deg) saturate(1.25) brightness(0.9)",
+        cupFilter: "hue-rotate(15deg) brightness(0.78) contrast(1.12) drop-shadow(0 24px 36px rgba(0, 0, 0, 0.92))",
+        glowColor: "rgba(96, 165, 250, 0.36)"
+      },
+      {
+        title: "03 · بوكس ½M",
+        sub: "HALF MILLION — ½M · إضاءة نحاسية",
+        img: CUP_SRC,
+        vid: VID_SRC,
+        vidFilter: "hue-rotate(-18deg) saturate(1.15) brightness(0.84)",
+        cupFilter: "brightness(0.82) contrast(1.14) drop-shadow(0 24px 36px rgba(0, 0, 0, 0.94))",
+        glowColor: "rgba(180, 105, 60, 0.4)"
+      }
+    ];
+
+    const video = document.getElementById("blastVideo");
+    const cup = document.getElementById("cupImg");
+    const ring = document.getElementById("ring");
+    const flash = document.getElementById("flash");
+    const title = document.getElementById("flavorTitle");
+    const sub = document.getElementById("flavorSub");
+    const tabs = document.querySelectorAll(".tab");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let currentIdx = 0;
+
+    function triggerBurst(idx) {
+      const item = items[idx];
+      currentIdx = idx;
+
+      title.textContent = item.title;
+      sub.textContent = item.sub;
+      cup.src = item.img;
+
+      video.src = item.vid;
+      video.style.filter = item.vidFilter;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+
+      cup.style.filter = item.cupFilter;
+      ring.style.background = `radial-gradient(circle, ${item.glowColor}, transparent 70%)`;
+
+      [cup, ring, flash].forEach((el) => {
+        el.style.animation = "none";
+        el.offsetHeight;
+        el.style.animation = "";
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        triggerBurst(Number(btn.dataset.idx));
+      });
+    });
+
+    replayBtn.addEventListener("click", () => triggerBurst(currentIdx));
+
+    video.addEventListener("ended", () => {
+      video.pause();
+    });
+  </script>
+</body>
+</html>
